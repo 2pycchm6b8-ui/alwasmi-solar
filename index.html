@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الوسمي للطاقة المتجددة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green: #059669;
+      --green-dark: #047857;
+      --blue: #0284c7;
+      --yellow: #f59e0b;
+      --bg: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--blue));
+      color: #fff;
+      padding: 1.2rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .logo { font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem; }
+    .logo span { color: var(--yellow); }
+    nav { display: flex; gap: 1.2rem; font-weight: 500; font-size: 0.95rem; }
+    nav a:hover { color: var(--yellow); }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(4,120,87,0.95), rgba(2,132,199,0.92));
+      color: #fff;
+      text-align: center;
+      padding: 4.5rem 5%;
+    }
+    .hero h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 1rem; }
+    .hero p { font-size: 1.15rem; max-width: 680px; margin: 0 auto 2rem; opacity: 0.95; }
+    .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.8rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform 0.2s, opacity 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn:hover { transform: translateY(-2px); opacity: 0.95; }
+    .btn-yellow { background: var(--yellow); color: #0f172a; }
+    .btn-white { background: #fff; color: var(--green-dark); }
+    .btn-green { background: var(--green); color: #fff; }
+
+    section { padding: 4rem 5%; max-width: 1150px; margin: 0 auto; }
+    .section-title { text-align: center; margin-bottom: 2.5rem; }
+    .section-title h2 { font-size: 1.9rem; color: var(--green-dark); margin-bottom: 0.4rem; }
+    .section-title p { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 1.6rem;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.06);
+      border-top: 4px solid var(--green);
+      text-align: center;
+    }
+    .card.blue { border-top-color: var(--blue); }
+    .card.yellow { border-top-color: var(--yellow); }
+    .card .icon { font-size: 2.2rem; margin-bottom: 0.8rem; }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text); }
+    .card p { font-size: 0.95rem; color: var(--muted); }
+
+    .calc-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 6px 24px rgba(15,23,42,0.08);
+      max-width: 750px;
+      margin: 0 auto;
+      border: 1px solid #e2e8f0;
+    }
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .tab-btn {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .form-group { margin-bottom: 1.2rem; }
+    label { display: block; font-weight: 700; margin-bottom: 0.4rem; }
+    input, select {
+      width: 100%;
+      padding: 0.8rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 1rem;
+    }
+    .result-box {
+      margin-top: 1.5rem;
+      padding: 1.2rem;
+      background: #ecfdf5;
+      border: 1px solid #6ee7b7;
+      border-radius: 10px;
+      display: none;
+    }
+    .result-box h3 { color: var(--green-dark); margin-bottom: 0.6rem; }
+    .result-box p { margin-bottom: 0.4rem; font-weight: 500; }
+
+    .contact-bar {
+      background: var(--text);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 5%;
+    }
+    .contact-bar h2 { margin-bottom: 0.8rem; color: var(--yellow); }
+    .contact-bar p { margin-bottom: 1.5rem; opacity: 0.9; }
+    .phone { font-size: 1.4rem; font-weight: 800; direction: ltr; display: inline-block; margin-bottom: 1.2rem; }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #25d366;
+      color: #fff;
+      padding: 0.85rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+      z-index: 100;
+    }
+    footer { background: #020617; color: #94a3b8; text-align: center; padding: 1.2rem; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">☀️ <span>الوسمي</span> للطاقة المتجددة</div>
+    <nav>
+      <a href="#services">الخدمات</a>
+      <a href="#calculator">حاسبة الطاقة</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>حلول الطاقة الشمسية المتكاملة في الإمارات</h1>
+    <p>نقدم أفضل أنظمة الألواح الشمسية، الإنارة، تجهيز الكرفانات، البطاريات، وأجهزة الإنفرتر بجودة عالية وضمان موثوق.</p>
+    <div class="btn-group">
+      <a href="#calculator" class="btn btn-yellow">احسب نظامك الشمسي الآن</a>
+      <a href="https://wa.me/971504288808?text=السلام%20عليكم%20أريد%20الاستفسار%20عن%20أنظمة%20الطاقة%20الشمسية" target="_blank" class="btn btn-white">تواصل عبر واتساب</a>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="section-title">
+      <h2>خدماتنا ومنتجاتنا</h2>
+      <p>كل ما تحتاجه للطاقة النظيفة والمستدامة تحت سقف واحد</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🔆</div>
+        <h3>الألواح الشمسية</h3>
+        <p>توريد وتركيب ألواح شمسية عالية الكفاءة للمنازل والمزارع والمشاريع.</p>
+      </div>
+      <div class="card yellow">
+        <div class="icon">💡</div>
+        <h3>الإنارة الشمسية</h3>
+        <p>كشافات وأعمدة إنارة شمسية موفرة للطاقة ومقاومة للحرارة والغبار.</p>
+      </div>
+      <div class="card blue">
+        <div class="icon">🚐</div>
+        <h3>تجهيز الكرفانات</h3>
+        <p>أنظمة طاقة شمسية متكاملة للكرفانات والرحلات والتخييم بكل أمان.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔋</div>
+        <h3>البطاريات</h3>
+        <p>بطاريات ليثيوم وجل طويلة العمر لتخزين الطاقة بكفاءة عالية.</p>
+      </div>
+      <div class="card blue">
+        <div class="icon">⚡</div>
+        <h3>أجهزة الإنفرتر</h3>
+        <p>إنفرترات هجينة ومستقلة بأحجام مختلفة لتشغيل كافة الأجهزة.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="section-title">
+      <h2>حاسبة الطاقة الشمسية</h2>
+      <p>اختر نوع النظام واحصل على تقدير فوري وأرسله لنا على واتساب</p>
+    </div>
+    <div class="calc-box">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="setMode('home', this)">منزل / مزرعة</button>
+        <button class="tab-btn" onclick="setMode('caravan', this)">كرفان / تخييم</button>
+        <button class="tab-btn" onclick="setMode('light', this)">إنارة فقط</button>
+      </div>
+
+      <div id="input-home" class="form-group">
+        <label>متوسط فاتورة الكهرباء الشهرية (درهم إماراتي):</label>
+        <input type="number" id="bill" placeholder="مثال: 1000" value="1000">
+      </div>
+
+      <div id="input-caravan" class="form-group" style="display:none;">
+        <label>الأحمال الأساسية في الكرفان:</label>
+        <select id="caravan-size">
+          <option value="small">خفيف (إنارة + ثلاجة صغيرة + شواحن)</option>
+          <option value="medium">متوسط (ثلاجة + تلفاز + مضخة ماء + إنارة)</option>
+          <option value="large">كامل (مكيف + ثلاجة + كافة الأجهزة)</option>
+        </select>
+      </div>
+
+      <div id="input-light" class="form-group" style="display:none;">
+        <label>عدد الكشافات أو أعمدة الإنارة المطلوبة:</label>
+        <input type="number" id="lights-count" placeholder="مثال: 6" value="6">
+      </div>
+
+      <button class="btn btn-green" style="width:100%;" onclick="calculate()">احسب النظام المقترح</button>
+
+      <div id="result" class="result-box">
+        <h3>النظام المقترح لك:</h3>
+        <p id="res-details"></p>
+        <a id="wa-send" href="#" target="_blank" class="btn btn-yellow" style="margin-top:0.8rem;">إرسال النتيجة عبر واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact-bar" style="max-width:100%;">
+    <h2>تواصل مع الوسمي للطاقة المتجددة</h2>
+    <p>يسعدنا خدمتكم وتقديم الاستشارات الفنية وعروض الأسعار</p>
+    <div class="phone">+971 50 428 8808</div>
+    <div class="btn-group">
+      <a href="tel:+971504288808" class="btn btn-white">اتصال مباشر</a>
+      <a href="https://wa.me/971504288808" target="_blank" class="btn btn-yellow">محادثة واتساب</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 الوسمي للطاقة المتجددة - جميع الحقوق محفوظة
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/971504288808" target="_blank">💬 واتساب</a>
+
+  <script>
+    let currentMode = 'home';
+
+    function setMode(mode, btn) {
+      currentMode = mode;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('input-home').style.display = mode === 'home' ? 'block' : 'none';
+      document.getElementById('input-caravan').style.display = mode === 'caravan' ? 'block' : 'none';
+      document.getElementById('input-light').style.display = mode === 'light' ? 'block' : 'none';
+      document.getElementById('result').style.display = 'none';
+    }
+
+    function calculate() {
+      let text = '';
+      if (currentMode === 'home') {
+        const bill = Number(document.getElementById('bill').value) || 0;
+        const kw = Math.max(2, Math.round((bill / 250) * 1.5));
+        const panels = Math.ceil((kw * 1000) / 550);
+        text = `قدرة النظام التقريبية: ${kw} كيلووات | عدد الألواح (550 واط): حوالي ${panels} لوح.`;
+      } else if (currentMode === 'caravan') {
+        const size = document.getElementById('caravan-size').value;
+        if (size === 'small') text = 'كرفان خفيف: لوح شمسي 400-550 واط + بطارية ليثيوم 100Ah + إنفرتر 1000 واط.';
+        if (size === 'medium') text = 'كرفان متوسط: لوحين 550 واط + بطارية ليثيوم 200Ah + إنفرتر 2000-3000 واط.';
+        if (size === 'large') text = 'كرفان كامل: 4 ألواح 550 واط + بطاريتين ليثيوم 200Ah + إنفرتر 5000 واط.';
+      } else {
+        const count = Number(document.getElementById('lights-count').value) || 1;
+        text = `طلب إنارة شمسية لعدد ${count} كشاف/عمود مع ألواح وبطاريات مدمجة.`;
+      }
+
+      document.getElementById('res-details').innerText = text;
+      const waMsg = encodeURIComponent(`السلام عليكم الوسمي للطاقة المتجددة، هذه نتيجة الحاسبة:\n${text}`);
+      document.getElementById('wa-send').href = `https://wa.me/971504288808?text=${waMsg}`;
+      document.getElementById('result').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
